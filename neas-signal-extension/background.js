@@ -1,7 +1,7 @@
 import { calculateSignal } from './signal-engine.js';
 const ALLOWED=new Set(['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','LTCUSDT','LINKUSDT','AVAXUSDT']);
-const INTERVALS=new Set(['1m','5m','15m']);
 const feeds=new Map();
+const INTERVALS=new Set(['1m','5m','15m']);
 function send(tabId,data){chrome.tabs.sendMessage(tabId,{type:'NEAS_DATA',...data}).catch(()=>{});}
 function alertSignal(tabId,symbol,result,state){if(!['BUY','SELL'].includes(result.signal)||state.lastAlert===result.signal+'|'+result.candleTime)return;state.lastAlert=result.signal+'|'+result.candleTime;chrome.notifications.create('neas-'+tabId+'-'+Date.now(),{type:'basic',iconUrl:chrome.runtime.getURL('icon.png'),title:'NEAS '+result.signal+' signal',message:symbol+' · '+result.reason,priority:2});}
 async function watch(tabId,symbol,interval){
@@ -10,10 +10,10 @@ async function watch(tabId,symbol,interval){
  const state={ws:null,candles:[],lastAlert:null};feeds.set(tabId,state);
  send(tabId,{status:'loading',symbol,source:'Binance Spot public feed',signal:'WAIT',reason:'Loading historical closed candles before signal calculation.'});
  try{
-  const response=await fetch('https://api.binance.com/api/v3/klines?symbol='+symbol+'&interval='+interval+'&limit=200',{cache:'no-store'});
-  if(!response.ok)throw new Error('Historical candle request failed: HTTP '+response.status);
+  const u='https://api.binance.com/api/v3/klines?symbol='+symbol+'&interval='+interval+'&limit=200';
+  const response=await fetch(u,{cache:'no-store'});if(!response.ok)throw new Error('Historical candle request failed: HTTP '+response.status);
   const rows=await response.json();if(!Array.isArray(rows)||rows.length<30)throw new Error('Insufficient historical candles.');
-  state.candles=rows.map(k=>({openTime:k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],closed:true})).filter(c=>Number.isFinite(c.close));
+  state.candles=rows.filter(k=>Number(k[6])<Date.now()).map(k=>({openTime:k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],closed:true})).filter(c=>Number.isFinite(c.close));
   if(feeds.get(tabId)!==state)return;
   const initial=calculateSignal(state.candles);send(tabId,{status:'connected',symbol,source:'Binance Spot public feed · historical + live',price:state.candles.at(-1)?.close,...initial,reason:'Historical seed loaded. '+initial.reason});
   const ws=new WebSocket('wss://stream.binance.com:9443/ws/'+symbol.toLowerCase()+'@kline_'+interval);state.ws=ws;
