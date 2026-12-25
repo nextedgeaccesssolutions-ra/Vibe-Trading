@@ -1,28 +1,26 @@
-# NEAS Live Market Signal v2.1.0
+# NEAS Dual-Feed Live Signal v2.2.0
 
-Floating Chrome Manifest V3 panel for read-only market monitoring on Pocket Option pages.
+Floating Chrome Manifest V3 research and alert panel. Read-only: it does not submit broker orders or click BUY/SELL.
 
-## Live data path
-1. Detect a supported crypto/USDT symbol from visible page text.
-2. Refuses OTC, forex, synthetic, unsupported or ambiguous instruments.
-3. Loads up to 200 historical closed candles from Binance Spot public REST API.
-4. Subscribes to Binance Spot public WebSocket klines.
-5. Computes EMA(9), EMA(21), and Wilder RSI(7) from closed OHLC candles.
-6. Emits BUY/SELL only when every checklist condition matches; otherwise WAIT.
-7. Desktop notification is emitted once per signal direction per closed candle.
+## Feed A — Crypto Spot
+- Binance Spot REST historical candles + public WebSocket klines.
+- Supported symbols are explicitly allowlisted in background.js.
+- Signals use closed candles only.
 
-## Signal checklist
-- BUY: EMA9 > EMA21; both EMA values rising versus the prior closed candle; RSI7 > 50 and <= 70; latest closed candle bullish.
-- SELL: EMA9 < EMA21; both EMA values falling; RSI7 >= 30 and < 50; latest closed candle bearish.
-- WAIT: insufficient data, forming candle, stale/disconnected feed, unsupported instrument, or any failed condition.
+## Feed B — Independent OTC research
+- OTCharts is an independent third-party provider, not Pocket Option and not broker-authorized.
+- OTC prices are separate from interbank FX and Binance Spot; never blend these series.
+- Requires a local gateway at 127.0.0.1:8765 and OTCHARTS_API_KEY set in the gateway process environment.
+- The API key must never be placed in extension files, browser storage, GitHub, or page scripts.
+- Historical endpoint: GET /v1/candles?venue=otc&symbol=EURUSD_otc&tf=60&limit=200
+- Live endpoint: GET /v1/stream?venue=otc&symbol=EURUSD_otc
+- Source label always states INDEPENDENT OTC DATA · NOT BROKER-AUTHORIZED.
 
-## Important limitations
-Pocket Option OTC prices are broker-specific synthetic quotes. Binance Spot candles are NOT a valid substitute for USD/CLP OTC or any other OTC/forex/synthetic instrument. The supplied screenshot shows USD/CLP OTC; the extension must remain WAIT on that chart. Do not interpret the Binance stream as the broker's live chart.
-This extension is read-only: it does not click BUY/SELL, change expiry, submit orders, or control an auto-clicker. Signals are informational, not a promise of performance.
+## Gateway
+Run the separate neas-market-data/otc_gateway.py service on 127.0.0.1:8765. Set OTCHARTS_API_KEY as an environment variable. The gateway proxies only read-only data and never accesses Pocket Option credentials or sessions.
+
+## Signal policy
+EMA9/EMA21 trend + Wilder RSI7 + closed candle direction. Any missing, invalid, forming, stale, or disconnected data must result in WAIT. OTC stream payloads are not yet signal-qualified until candle-close confirmation is implemented and tested; no BUY/SELL should be emitted from an unconfirmed OTC candle.
 
 ## Install
-1. Open chrome://extensions.
-2. Enable Developer mode.
-3. Choose Load unpacked and select the `neas-signal-extension` folder.
-4. Refresh the Pocket Option tab.
-5. For a supported crypto/USDT spot symbol only, select interval and click CONNECT FEED.
+Extract the extension folder, open chrome://extensions, enable Developer mode, choose Load unpacked, and select neas-signal-extension. Refresh the trading page. The OTC feed remains unavailable until the local gateway is configured with a valid provider key.
