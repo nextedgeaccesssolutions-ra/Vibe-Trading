@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "NEAS Live Market Signal",
+  "version": "2.1.0",
+  "description": "Floating read-only signal alerts from verified public crypto candles. OTC and unsupported instruments always WAIT.",
+  "permissions": ["tabs", "notifications"],
+  "host_permissions": ["https://api.binance.com/*", "wss://stream.binance.com:9443/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "content_scripts": [{
+    "matches": ["https://pocketoption.com/*", "https://*.pocketoption.com/*", "https://po.trade/*", "https://*.po.trade/*"],
+    "js": ["content.js"],
+    "css": ["styles.css"],
+    "run_at": "document_idle"
+  }],
+  "action": {"default_title": "NEAS Live Signal"}
+}
