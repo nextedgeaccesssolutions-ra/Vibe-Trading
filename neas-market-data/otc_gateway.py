@@ -41,7 +41,8 @@ class Handler(BaseHTTPRequestHandler):
                 with urlopen(req, timeout=20) as response:
                     payload=json.loads(response.read().decode())
                 bars=payload.get("candles", payload if isinstance(payload,list) else [])
-                # Convert provider clock to UTC. Provider documentation states Pocket Option bars are UTC+2.
+                # Provider docs state the final returned bar is still forming. Seed only completed bars.
+                bars=bars[:-1] if bars else []
                 out=[]
                 for b in bars:
                     out.append({"time":int(b["time"])-7200,"open":b["open"],"high":b["high"],"low":b["low"],"close":b["close"]})
@@ -63,11 +64,11 @@ class Handler(BaseHTTPRequestHandler):
                         try:
                             item=json.loads(chunk[5:].strip())
                             if "time" in item: item["time"]=int(item["time"])-7200
-                            chunk=("data: "+json.dumps(item)+"\n\n").encode()
+                            chunk=("data: "+json.dumps(item)+"\\n\\n").encode()
                         except Exception: pass
                     self.wfile.write(chunk); self.wfile.flush()
             except (HTTPError, URLError, BrokenPipeError, ConnectionResetError) as e:
-                try: self.wfile.write(("event: error\ndata: "+json.dumps({"error":str(e)})+"\n\n").encode())
+                try: self.wfile.write(("event: error\\ndata: "+json.dumps({"error":str(e)})+"\\n\\n").encode())
                 except Exception: pass
             return
         self._headers(404); self.wfile.write(b'{"error":"not found"}')
