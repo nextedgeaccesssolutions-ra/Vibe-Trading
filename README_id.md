@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="https://www.star-history.com/HKUDS/Vibe-Trading"><img src="https://api.star-history.com/badge?repo=HKUDS/Vibe-Trading&amp;type=trending" height="55" alt="Star History: GitHub Trending"/></a>
-  <a href="https://trendshift.io/repositories/25527"><img src="https://trendshift.io/api/badge/trendshift/repositories/25527/daily" height="55" alt="Trendshift: daily ranking"/></a>
+  <a href="https://trendshift.io/repositories/25527"><img src="https://trendshift.io/api/badge/repositories/25527" width="250" height="55" alt="HKUDS/Vibe-Trading | GitHub Trending via Trendshift"/></a>
   <a href="https://www.star-history.com/HKUDS/Vibe-Trading"><img src="https://api.star-history.com/badge?repo=HKUDS/Vibe-Trading" height="55" alt="Star History: global star ranking"/></a>
 </p>
 
@@ -74,6 +74,46 @@
 </p>
 
 ## 📰 Berita
+
+- **2026-12-28** 🧠 **Riset kuantamental (Quantamental Research) — Dari ide investasi menjadi strategi yang bisa diuji.** Ada 26 pembaruan untuk riset kuantitatif dan simulasi perdagangan. Padukan analisis kualitatif dengan bukti kuantitatif, ubah tesis investasi menjadi aturan transaksi, lalu gunakan hasil pengujian historis untuk meninjau kembali asumsi awal.
+  - **Hubungkan analisis fundamental dengan riset kuantitatif.** Ubah laporan keuangan, paparan kinerja, perkiraan analis, dan peristiwa perusahaan menjadi sinyal yang dapat diuji. Mulailah dari tesis investasi atau anomali data, bandingkan beberapa kemungkinan penjelasan, dan perbarui kesimpulan saat ada bukti baru.
+  - **Susun dan uji strategi dengan bahasa sehari-hari.** Jelaskan logika investasi Anda, sunting aturan yang dihasilkan, dan lihat alasan setiap saham terpilih. Susun kembali daftar saham yang memenuhi syarat pada tiap tanggal, urutkan berdasarkan beberapa faktor, lalu uji strategi hanya dengan informasi yang tersedia saat itu.
+  - **Temukan faktor dan latih model prediksi.** Buat dan evaluasi rumus faktor sesuai anggaran riset, kenali sinyal yang berulang, gunakan kembali eksperimen terdahulu, dan bandingkan versi model. Periksa kontribusi setiap fitur pada prediksi, pantau pergeseran model, dan jadwalkan pelatihan ulang secara berkala.
+  - **Lanjutkan dari pengujian historis ke simulasi perdagangan.** Gunakan versi strategi yang sama dalam simulasi yang didukung. Beberapa strategi dapat berbagi modal dan saling mengimbangi pesanan beli dan jual. Simulasikan kendala eksekusi, lalu cocokkan posisi, kas, biaya, dan hasil investasi.
+  - **Telusuri penyebab perbedaan.** Temukan kapan dan pada tahap mana hasil pengujian historis dan simulasi mulai berbeda. Putar ulang pesanan dan transaksi yang hanya terpenuhi sebagian, lalu tinjau kembali bukti yang mendasari keputusan awal. [Lihat seluruh 26 pembaruan](guides/portfolio-2026-12-27.md#quantamental-research).
+
+- **2026-12-27** 🔍 **23 pembaruan untuk analisis fundamental.** Agen Anda kini dapat mengikuti perkembangan perusahaan dari kuartal ke kuartal, menguji tesis investasi Anda, dan menunjukkan perubahan yang memengaruhi valuasi.
+  - **Bandingkan beberapa dokumen.** Ajukan pertanyaan yang sama pada laporan kuartalan dan transkrip paparan kinerja dari beberapa periode. Bandingkan proyeksi manajemen, perkiraan analis, dan hasil aktual. Telusuri kutipan asli yang mendasari setiap jawaban.
+  - **Uji tesis investasi Anda.** Mulailah dari ide investasi atau kejanggalan pada indikator keuangan. Bandingkan beberapa penjelasan dan pilih pengujian berikutnya yang dapat membedakannya. Saat ada bukti baru, tinjau kembali hanya kesimpulan yang terdampak.
+  - **Pahami ekspektasi pasar.** Hitung asumsi pertumbuhan pendapatan, margin laba kotor, atau belanja modal yang tersirat dalam harga saham saat ini. Masukkan hasil terbaru ke model keuangan Excel Anda dan perbarui proyeksi untuk empat kuartal mendatang.
+  - **Pantau perkembangan terbaru.** Ikuti revisi keterbukaan informasi, transaksi orang dalam, serta hubungan dengan pelanggan dan pemasok. Pilih rentang waktu pada grafik atau sel tabel untuk bertanya kepada agen. Gabungkan beberapa kondisi untuk menerima pengingat saat tesis perlu ditinjau kembali. [Lihat seluruh 23 pembaruan](guides/portfolio-2026-12-27.md).
+
+- **2026-12-26** 📊 **24 pembaruan untuk analisis perusahaan dan pengujian strategi.** Bandingkan perusahaan sejenis, telusuri perubahan proyeksi laba dan laporan tahunan, periksa kutipan, lalu tinjau kembali tesis berdasarkan dampak laporan baru dan perubahan asumsi terhadap valuasi. Dalam uji historis, bobot posisi dapat disesuaikan dengan diskon terhadap estimasi nilai. Gunakan konstituen indeks dan data makro yang tersedia saat itu untuk mereplikasi strategi dari publikasi ilmiah dan menguji faktor baru. Bandingkan versi strategi dalam uji historis, uji di luar sampel dan simulasi perdagangan. Periksa kekosongan data harga, penggunaan data masa depan, pengaruh tanggal mulai dan modal, waktu keputusan, eksekusi order dan laporan ekspor. Bandingkan satu analis AI dengan tim, nilai akurasi prediksi, atur peringatan harga, jadwalkan riset dan pantau portofolio. [Lihat 10 pembaruan analisis perusahaan dan 14 pembaruan riset kuantitatif](guides/research-2026-12-26.md).
+
+<details>
+<summary>Berita sebelumnya</summary>
+
+- **2026-12-25** 🔎 **Tanyakan harga langsung dari grafik.** Buka **Ruang riset** dari percakapan, pilih aset dalam portofolio, lalu tandai harga penutupan harian atau rentang tanggal untuk menyusun pertanyaan. Seret panel agar berdampingan dan sesuaikan lebar ruang riset. Saat kembali ke percakapan sebelum halaman dimuat ulang, pilihan grafik dan bukti riset akan muncul kembali.
+  - **Pasar dan berita.** Beranda menampilkan grafik lilin harian indeks di samping tiga berita terbaru. Klik ikon globe untuk melihat jam perdagangan, berita emiten, dan laporan ke SEC. Buka **Berita pasar** di bilah samping untuk membaca ringkasan dan mengunjungi sumber asli.
+  - **Suara.** Di web dan aplikasi desktop, aktifkan **Dengarkan berita** di Pengaturan → Ringkasan pasar. Suara bawaan sistem membacakan tiga judul terbaru, lalu judul yang baru masuk. Fitur ini nonaktif secara default. Setelah [memasang Whisper di server API](guides/cli-and-api.md#voice-input-in-chat-and-the-research-workspace), Anda juga bisa mendikte draf atau mencari grafik dengan suara.
+  - **Riset dan opsi.** Bandingkan ETF sektoral pada tanggal yang sama, ubah asumsi laba per saham dan rasio P/E, lalu kumpulkan bukti yang mendukung atau menyanggah tesis. Bandingkan opsi call dan put per harga eksekusi, putar permukaan volatilitas tersirat, dan amati perubahan laba rugi menurut harga dan waktu.
+  - **Hasil dan jadwal.** Lihat hasil backtest terakhir yang ditautkan ke setiap proyek dan rincian imbal hasil per akun. Anda dapat menjeda riset terjadwal baru tanpa menghentikan pengiriman hasil atau tugas sistem.
+
+- **2026-12-24** 📊 **Bandingkan strategi dan harga penutupan pada tanggal yang sama.** Pilih periode di bawah kurva ekuitas untuk melihat imbal hasil tiap strategi dan selisihnya dalam poin persentase. Di obrolan, geser tanggal akhir untuk membandingkan harga penutupan harian terverifikasi dalam mata uang asal. Hanya tanggal dengan data untuk semua seri yang digunakan.
+  - **Riset dan opsi.** Telusuri pasangan dengan korelasi positif atau negatif terkuat. Desk menampilkan progres langkah wajib, jumlah percobaan, dan langkah yang belum selesai. Di lab opsi, pilih harga aset acuan dan volatilitas tersirat untuk melihat laba rugi sebelum jatuh tempo dan selisihnya dari strategi acuan.
+  - **Transaksi dan akun.** Filter transaksi uji balik menurut alasan, kode aset, dan arah jual atau beli, lalu ekspor hasilnya. Putar ulang riwayat nilai akun simulasi dan penurunan dari puncak pada kecepatan 1×, 2×, atau 4×. Cari posisi menurut akun atau mata uang dan buka detail jurnal untuk memeriksa ID sumber dan versi lengkap.
+  - **Pengaturan dan berkas.** Cari nama pengaturan untuk langsung membukanya. Pesan dalam antrean menampilkan nama lampiran. Nama berkas laporan menyertakan kode aset dan versi.
+
+- **2026-12-23** 🔎 **Temukan analisis lama meski Anda lupa judul percakapan.** Cari isi pesan lewat bilah sisi atau Ctrl+K (⌘K di Mac). Dalam percakapan panjang, buka **Lompat ke pertanyaan** di samping pemilih model, ketik kata kunci, lalu tekan Enter untuk membuka pertanyaan terbaru yang cocok.
+  - **Harga penutupan harian di obrolan.** Jika data harian lengkap dan terverifikasi, grafik menampilkan sumber, tanggal, serta harga penutupan pertama dan terakhir. Data persiapan indikator dan data setelah tanggal akhir tidak disertakan.
+  - **Backtest dan laporan.** Pantau jumlah instrumen yang datanya sudah tersedia dan kapan sumber data berganti. Laporan membedakan periode data masukan, periode evaluasi, dan rentang tanggal aktual kurva ekuitas. Baca versi Markdown yang dipilih langsung di halaman laporan atau buka PDF di tab baru.
+  - **Simulasi perdagangan.** Harga eksekusi disertai mata uang instrumen meski berbeda dari mata uang akun. Buka riwayat akun untuk melihat penurunan harian dari puncak sebelumnya setelah memperhitungkan setoran dan penarikan. Tanda pisah menunjukkan data yang tidak tersedia.
+  - **Pengaturan model dan CLI.** Pemilih model memeriksa konfigurasi tanpa mengirim perintah ke model. CLI membedakan kegagalan autentikasi, pembatasan laju permintaan, dan kredit yang habis tanpa menampilkan respons mentah penyedia.
+
+- **2026-12-22** 🧭 **Pantau backtest di obrolan dan langsung buka bagian hasil yang Anda perlukan.** Obrolan menyoroti tahap yang sedang berjalan, dari pemeriksaan konfigurasi hingga simulasi dan pengumpulan hasil. Fitur ini tersedia dalam 11 bahasa. Jika jawaban memiliki setidaknya tiga judul bagian, buka daftar isi untuk langsung menuju analisis biaya transaksi atau drawdown maksimum.
+  - **Ruang kerja riset.** Halaman laporan, perbandingan strategi, portofolio, dan riset terjadwal kini menampilkan ilustrasi masing-masing saat belum ada data. Jika Anda membatalkan permintaan saat model mulai dimuat, Anda bisa langsung bertanya lagi di obrolan yang sama.
+  - **Catatan kesalahan dan pengamanan trading.** Agen menyamarkan informasi sensitif sebelum menyimpan alasan kegagalan. Di [CLI interaktif](guides/cli-and-api.md), ketik `yes` untuk mengonfirmasi `/resume`. Jika seluruh aktivitas trading kembali dihentikan selama Anda mempertimbangkan konfirmasi, penghentian terbaru tetap berlaku.
+
 - **2026-12-21** 📊 **Penyempurnaan antarmuka web untuk riset dan trading.** Kami menyempurnakan laporan backtest, grafik interaktif, perbandingan strategi, simulasi trading, pengelolaan portofolio, dan pengaturan. Grafik mempertahankan tingkat zoom saat Anda beralih indikator. Kurva ekuitas mencakup seluruh periode meski backtest berlangsung lama, dan data keuangan ditampilkan dengan lebih presisi. Kami juga memperbaiki masalah pengelolaan sesi obrolan dan pelaporan kesalahan di CLI serta mengurangi beban saat backend dijalankan.
 
 - **2026-12-20** 🎨 **Tampilan baru untuk beranda, bilah samping, dan obrolan di versi web.** Ketik pertanyaan di kolom tengah, pilih contoh, atau cari percakapan lama di bilah samping yang dapat dilipat. Anda bisa mengganti model saat mengobrol tanpa mengubah model bawaan. Tautan mengikuti bahasa yang tersimpan dan grafik diperbarui saat bahasa berubah. Zona waktu tersinkron antar tab dan tabel penggunaan token dalam laporan backtest lebih mudah dibaca di ponsel.
@@ -83,9 +123,6 @@
   - **Tinjauan akun simulasi dan koreksi eksekusi IBKR** — Bandingkan dua [tinjauan proyek](guides/research.md#check-paper-evidence-and-performance) untuk melihat jumlah sesi perdagangan yang dikonfirmasi di antara keduanya. Perubahan riwayat ditandai dan setiap versi menyimpan bukti aslinya. Saat Anda memeriksa [IBKR](guides/portfolio-and-brokers.md#trading-connectors-fastest-path) dengan `--include-executions`, pesanan yang terpenuhi dalam tiga tahap memiliki tiga ID. Koreksi menampilkan revisi terbaru beserta ID yang digantikan. Dua konfirmasi bersamaan untuk usulan perdagangan riil yang sama hanya mengaktifkan satu mandat.
 
 - **2026-12-18** 📈 **Alpha Zoo V2 dan Backtest V2, dari peringkat hingga eksekusi** — Pilih dua faktor di [Alpha Zoo](guides/research-lab.md#from-alpha-zoo-to-a-saved-cash-portfolio) untuk menentukan peringkat enam saham AS setiap minggu dan miliki dua saham teratas. [Simulasi harian](guides/research-lab.md#use-the-paper-ledger-for-a-python-stock-strategy) memakai sinyal penutupan untuk mengirim pesanan pada pembukaan berikutnya. Batasi tiap pesanan hingga 5% dari rata-rata volume harian selama 20 sesi terakhir, lalu bandingkan target posisi dengan hasil eksekusi, biaya dan slippage. Periksa imbal hasil di luar sampel di [Research Lab](guides/research-lab.md#train-select-freeze-test) sebelum membuka akun simulasi dengan strategi yang sama.
-
-<details>
-<summary>Berita sebelumnya</summary>
 
 - **2026-12-17** 📊 **Peringatan bobot portofolio dan uji slippage** — Atur [peringatan tiga poin persentase](guides/portfolio-and-brokers.md#research-a-change-in-portfolio-weight) untuk AAPL. Jika bobotnya naik dari 10% ke 13%, buka pemberitahuan di kotak masuk riset dan [bandingkan akun](guides/portfolio-and-brokers.md#compare-independently-funded-accounts). Di [Research Lab](guides/research-lab.md#reusable-inputs-and-execution-costs), gunakan harga yang sama dan tambah slippage lima basis poin untuk membandingkan imbal hasil bersih dan penurunan maksimum. Jalankan `vibe-trading connector list --evidence` untuk [memeriksa data yang berhasil diambil dari tiap broker](guides/portfolio-and-brokers.md#inspect-a-broker-profile) tanpa memberi izin transaksi.
 
@@ -892,6 +929,8 @@ Terima kasih atas laporan, langkah reproduksi dan perbaikannya.
 </a>
 
 ## Penafian
+
+**Vibe-Trading tidak pernah dan tidak akan menerbitkan token.** Kami tidak mendukung token apa pun yang menggunakan nama atau logo kami, meskipun halamannya memuat tautan ke repositori ini.
 
 Vibe-Trading adalah software riset dan trading. Ini bukan saran investasi, tidak menyimpan dana, dan tidak menjalankan execution venue. Trading melalui channel broker yang Anda otorisasi secara eksplisit (mis. Robinhood Agentic Trading) hanya terjadi dalam batas yang Anda tetapkan dan dapat dihentikan kapan saja. Kapabilitas broker-trading ini masih eksperimental dan belum kami verifikasi terhadap akun broker nyata — gunakan dengan risiko Anda sendiri. Kinerja masa lalu tidak menjamin hasil di masa depan.
 
